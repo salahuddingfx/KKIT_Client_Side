@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Lock,
   Bell,
@@ -141,7 +141,7 @@ export default function SettingsPage() {
     setRemovingDevice(deviceId);
     try {
       await devicesApi.remove(deviceId);
-      setDevices((prev) => prev.filter((d) => d._id !== deviceId));
+      setDevices((prev: DeviceSession[]) => prev.filter((d: DeviceSession) => d._id !== deviceId));
       toast.success("Device removed successfully.");
     } catch (err: any) {
       toast.error(err.message || "Failed to remove device.");
@@ -189,7 +189,7 @@ export default function SettingsPage() {
                       type={showCurrentPassword ? "text" : "password"}
                       placeholder="Enter current password"
                       value={passwordForm.currentPassword}
-                      onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
                       className="w-full h-10 px-3 pr-10 rounded-lg border border-border bg-background text-sm outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-all placeholder:text-muted-foreground font-semibold"
                     />
                     <button
@@ -209,7 +209,7 @@ export default function SettingsPage() {
                       type={showNewPassword ? "text" : "password"}
                       placeholder="Enter new password"
                       value={passwordForm.newPassword}
-                      onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
                       className="w-full h-10 px-3 pr-10 rounded-lg border border-border bg-background text-sm outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-all placeholder:text-muted-foreground font-semibold"
                     />
                     <button
@@ -228,7 +228,7 @@ export default function SettingsPage() {
                     type="password"
                     placeholder="Confirm new password"
                     value={passwordForm.confirmPassword}
-                    onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
                     className="w-full h-10 px-3 rounded-lg border border-border bg-background text-sm outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-all placeholder:text-muted-foreground font-semibold"
                   />
                 </div>
@@ -341,7 +341,7 @@ export default function SettingsPage() {
               </div>
             ) : (
               <div className="space-y-3 text-left">
-                {devices.map((device, idx) => {
+                {devices.map((device: DeviceSession, idx: number) => {
                   const parsed = parseUserAgent(device.userAgent || "");
                   const Icon = getDeviceIcon(parsed.device);
                   const label = getDeviceLabel(parsed.device);
