@@ -26,7 +26,7 @@ function mapApiCourse(c: ApiCourse) {
     description: c.shortDescription || c.description,
     category: typeof c.category === "string" ? c.category : (c.category?.name || "General"),
     price: c.discountPrice !== undefined ? c.discountPrice : c.price,
-    thumbnail: c.thumbnail?.url || "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800",
+    thumbnail: c.thumbnail?.url || "",
     rating: c.rating?.average || 4.5,
     duration: c.totalDuration ? `${Math.floor(c.totalDuration / 60)}h ${c.totalDuration % 60}m` : "12h 30m",
     instructor: c.instructor?.name || "Instructor",
@@ -54,7 +54,7 @@ function mapApiBlog(b: any) {
     author: b.author?.name || "KKIT Team",
     date: b.publishedAt ? new Date(b.publishedAt).toLocaleDateString() : new Date(b.createdAt).toLocaleDateString(),
     category: b.category || "General",
-    thumbnail: b.thumbnail?.url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+    thumbnail: b.thumbnail?.url || "",
     readTime: `${Math.max(1, Math.ceil((b.content || "").split(/\s+/).length / 200))} min read`,
   };
 }
@@ -67,7 +67,7 @@ function mapApiPortfolio(p: ApiPortfolioItem) {
     category: p.category,
     client: p.client || "Self-driven",
     date: p.duration || "2026",
-    image: p.image?.url || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+    image: p.image?.url || "",
     link: p.liveUrl || "#",
     tags: p.technologies || [],
     details: p.description,
@@ -80,7 +80,7 @@ function mapApiTeam(t: ApiTeamMember) {
     name: t.name,
     role: t.designation || "Expert Developer",
     bio: t.bio || "KKIT Team member.",
-    image: t.avatar?.url || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800",
+    image: t.avatar?.url || "",
     socialLinks: {
       github: t.socialLinks?.github || "",
       twitter: t.socialLinks?.twitter || "",
