@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as zod from "zod";
 import { toast } from "sonner";
-import { Mail, ArrowRight } from "lucide-react";
+import { Mail, ArrowRight, Heart } from "lucide-react";
 import { GithubIcon, TwitterIcon, LinkedinIcon } from "@/components/common/SocialIcons";
 import Container from "../common/Container";
 import Button from "../ui/Button";
@@ -159,9 +159,20 @@ export default function Footer() {
 
         {/* Bottom Social Links & Copy */}
         <div className="border-t border-border mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} KKIT. All rights reserved. Built with Next.js 15 & Tailwind 4.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <p className="text-xs text-muted-foreground">
+              © {new Date().getFullYear()} KKIT. All rights reserved.
+            </p>
+            <span className="hidden sm:inline text-muted-foreground/30">•</span>
+            <p className="text-xs text-muted-foreground flex items-center gap-1 font-medium">
+              <span>Crafted with</span>
+              <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500 animate-pulse" />
+              <span>by</span>
+              <span className="text-foreground font-semibold hover:text-primary transition-colors cursor-default">
+                KKIT Engineering Team
+              </span>
+            </p>
+          </div>
 
           <div className="flex items-center gap-4">
             <a
